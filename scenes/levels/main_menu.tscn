@@ -1,0 +1,357 @@
+[gd_scene format=3 uid="uid://dmqm74vk0p31x"]
+
+[ext_resource type="Script" uid="uid://bgeckb3ccsl" path="res://scenes/levels/main_menu.gd" id="1_scr"]
+[ext_resource type="Texture2D" uid="uid://dqvp3rxtbvkx2" path="res://assets/assets kompres/icon/(5) Background Pengaturan.png" id="2_cn35j"]
+[ext_resource type="Texture2D" uid="uid://mevqp5m616ft" path="res://assets/assets kompres/UI/misi/UI Kredit.png" id="3_geflf"]
+[ext_resource type="Texture2D" uid="uid://drjd3o2o8g40c" path="res://assets/assets kompres/tombol/(4) Tombol Permainan Baru.png" id="3_wko7x"]
+[ext_resource type="Texture2D" uid="uid://bwo0qsbk46bw6" path="res://assets/assets kompres/tombol/(4) Tombol Pengaturan.png" id="4_pwqr4"]
+[ext_resource type="Texture2D" uid="uid://c407w52feue0h" path="res://assets/assets kompres/tombol/(UI Buku, Kredit, Pengaturan, Misi, Spiral Scope) Tutup.png" id="5_fkd6t"]
+[ext_resource type="Texture2D" uid="uid://bbi2sry5w6nen" path="res://assets/assets kompres/tombol/(4) Tombol Keluar.png" id="5_ohdsy"]
+[ext_resource type="Texture2D" uid="uid://7mt5jmomrrdk" path="res://assets/assets kompres/UI/misi/(1) UI Pengaturan.png" id="7_fwnpy"]
+[ext_resource type="Texture2D" uid="uid://d1tvthh6u4xpf" path="res://assets/assets kompres/icon/Title.png" id="9_k0nyb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_norm"]
+bg_color = Color(0.13, 0.09, 0.17, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.68, 0.3, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.1, 0.07, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.5, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.25, 0.18, 0.32, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(1, 0.8, 0.2, 0.3)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_kredit"]
+bg_color = Color(0.12, 0.09, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.55, 0.28, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="Control" unique_id=638793247]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scr")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1314006568]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_cn35j")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="Sprite2D" parent="." unique_id=1946820009]
+position = Vector2(588.00006, 172.5)
+scale = Vector2(0.19166665, 0.15972222)
+texture = ExtResource("9_k0nyb")
+
+[node name="VBoxButtons" type="VBoxContainer" parent="." unique_id=562870583]
+custom_minimum_size = Vector2(360, 180)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.0
+offset_top = 35.0
+offset_right = 178.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="BtnMulai" type="Button" parent="VBoxButtons" unique_id=2100880222]
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_norm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+icon = ExtResource("3_wko7x")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="BtnPengaturan" type="Button" parent="VBoxButtons" unique_id=1720620316]
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.85, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_norm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+icon = ExtResource("4_pwqr4")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="BtnKeluar" type="Button" parent="VBoxButtons" unique_id=1596190848]
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_norm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+icon = ExtResource("5_ohdsy")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="VersionLabel" type="Label" parent="." unique_id=221960839]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -32.0
+offset_right = 360.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7, 0.62, 0.52, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "Voichemist v1.0 • Tactical Alchemist RPG (Godot 4)"
+
+[node name="BtnKredit" type="Button" parent="." unique_id=204651612]
+custom_minimum_size = Vector2(110, 28)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -38.0
+offset_right = -24.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.72, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_kredit")
+icon = ExtResource("3_geflf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Modals" type="Control" parent="." unique_id=886201738]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SettingsModal" type="Control" parent="Modals" unique_id=1269113848]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Modals/SettingsModal" unique_id=313205552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="Modals/SettingsModal" unique_id=1868771848]
+custom_minimum_size = Vector2(460, 460)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -573.0
+offset_top = -321.0
+offset_right = 580.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_fwnpy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Modals/SettingsModal/Card" unique_id=1572959653]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 95.0
+offset_right = 320.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.2, 0.15, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Modals/SettingsModal/Card" unique_id=217438516]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 225.0
+offset_right = 704.0
+offset_bottom = 330.0
+theme_override_constants/separation = 12
+
+[node name="SFXRow" type="HBoxContainer" parent="Modals/SettingsModal/Card/VBox" unique_id=1719566058]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Modals/SettingsModal/Card/VBox/SFXRow" unique_id=883384316]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 12
+text = "SFX Volume:"
+
+[node name="SliderSFX" type="HSlider" parent="Modals/SettingsModal/Card/VBox/SFXRow" unique_id=2016928420]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="LabelVal" type="Label" parent="Modals/SettingsModal/Card/VBox/SFXRow" unique_id=1488277750]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 12
+text = "100%"
+horizontal_alignment = 2
+
+[node name="BtnMute" type="Button" parent="Modals/SettingsModal/Card/VBox" unique_id=2001939395]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 12
+text = "🔊 Sound: ON (100%)"
+
+[node name="BtnFullscreen" type="Button" parent="Modals/SettingsModal/Card/VBox" unique_id=1755242253]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 12
+text = "🖥️ Screen Mode: WINDOWED"
+icon_alignment = 1
+expand_icon = true
+
+[node name="BtnCloseSettings" type="Button" parent="Modals/SettingsModal/Card" unique_id=688283878]
+custom_minimum_size = Vector2(140, 32)
+layout_mode = 0
+offset_left = 566.0
+offset_top = 390.0
+offset_right = 722.0
+offset_bottom = 431.0
+icon = ExtResource("5_fkd6t")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="CreditsModal" type="Control" parent="Modals" unique_id=1748795917]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Modals/CreditsModal" unique_id=981821331]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="Modals/CreditsModal" unique_id=864581598]
+custom_minimum_size = Vector2(460, 460)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.0
+offset_top = -316.0
+offset_right = 568.0
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_geflf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnCloseCredits" type="Button" parent="Modals/CreditsModal/Card" unique_id=1063304041]
+custom_minimum_size = Vector2(140, 32)
+layout_mode = 0
+offset_left = 503.0
+offset_top = 386.0
+offset_right = 643.0
+offset_bottom = 441.0
+icon = ExtResource("5_fkd6t")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Fader" type="ColorRect" parent="." unique_id=1017654377]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

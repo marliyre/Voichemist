@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://daov0ytvbntri"]
+
+[ext_resource type="VideoStream" uid="uid://cxp8vdvi0yu6d" path="res://assets/assets kompres/video/0_-Intro-Team.ogv" id="1_3kqdl"]
+[ext_resource type="Script" uid="uid://b3h5bv8flnwua" path="res://scenes/levels/intro.gd" id="1_gs2wg"]
+
+[node name="Control" type="Control" unique_id=577164447]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gs2wg")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=809822136]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_3kqdl")
+autoplay = true
+expand = true
+script = ExtResource("1_gs2wg")

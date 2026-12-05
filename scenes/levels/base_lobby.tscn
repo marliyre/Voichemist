@@ -1,0 +1,1747 @@
+[gd_scene format=3 uid="uid://gpl8s22ckix0"]
+
+[ext_resource type="Script" uid="uid://symhi5voe4o4" path="res://scenes/levels/base_lobby.gd" id="1_lobby"]
+[ext_resource type="Texture2D" uid="uid://cjq2pbkp88nie" path="res://assets/referensi/basecamp/contoh.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b4jwrbatykqqi" path="res://assets/referensi/basecamp/contoh workshop.png" id="3_wb"]
+[ext_resource type="Texture2D" uid="uid://fvwh5xxq2jwd" path="res://assets/referensi/basecamp/contoh shop.png" id="4_shop"]
+[ext_resource type="Texture2D" uid="uid://dixf4j6stfeqm" path="res://assets/referensi/basecamp/contoh inventory.png" id="5_inv"]
+[ext_resource type="Texture2D" uid="uid://b5rl2brepibn4" path="res://assets/referensi/basecamp/contoh chest.png" id="6_chest"]
+[ext_resource type="Texture2D" uid="uid://1qqjcjwncwtk" path="res://assets/referensi/basecamp/contoh quest.png" id="7_quest"]
+[ext_resource type="Texture2D" uid="uid://my654fm8afv5" path="res://assets/referensi/basecamp/contoh guide book.png" id="8_guide"]
+[ext_resource type="Texture2D" uid="uid://bea0fbt1y0s0k" path="res://assets/referensi/basecamp/contoh pause.png" id="9_pause"]
+[ext_resource type="Script" uid="uid://c66rg1ar0a00s" path="res://scenes/levels/modals/workbench_modal.gd" id="10_wb_scr"]
+[ext_resource type="Script" uid="uid://yp7yfg5xial7" path="res://scenes/levels/modals/brewing_modal.gd" id="11_brew_scr"]
+[ext_resource type="Script" uid="uid://hyvhfxjtcsh1" path="res://scenes/levels/modals/shop_modal.gd" id="12_shop_scr"]
+[ext_resource type="Script" uid="uid://gq15rhvshmdq" path="res://scenes/levels/modals/inventory_modal.gd" id="13_inv_scr"]
+[ext_resource type="Script" uid="uid://bxv4jm13j11dh" path="res://scenes/levels/modals/chest_modal.gd" id="14_chest_scr"]
+[ext_resource type="Script" uid="uid://dlml62yciudn3" path="res://scenes/levels/modals/quest_modal.gd" id="15_quest_scr"]
+[ext_resource type="Script" uid="uid://ct107toer121h" path="res://scenes/levels/modals/guide_book_modal.gd" id="16_guide_scr"]
+[ext_resource type="Script" uid="uid://locnx6ssxxgx" path="res://scenes/levels/modals/pause_modal.gd" id="17_pause_scr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_normal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hotspot_hover"]
+bg_color = Color(1, 0.85, 0.3, 0.12)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.3, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+bg_color = Color(0.08, 0.09, 0.12, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.7, 0.25, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_card"]
+bg_color = Color(0.08, 0.09, 0.12, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7, 0.55, 0.25, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.05, 0.05, 0.07, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.35, 0.4, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.82, 0.15, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sp_fill"]
+bg_color = Color(0.12, 0.52, 0.95, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exp_fill"]
+bg_color = Color(0.85, 0.65, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_rest"]
+bg_color = Color(0.15, 0.35, 0.2, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.9, 0.4, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.18, 0.14, 0.1, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.5, 0.25, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_dark"]
+bg_color = Color(0.09, 0.1, 0.14, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.75, 0.6, 0.25, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_size = 12
+
+[node name="BaseLobby" type="Node2D" unique_id=1057511942]
+script = ExtResource("1_lobby")
+
+[node name="Background" type="TextureRect" parent="." unique_id=923758667]
+custom_minimum_size = Vector2(1152, 648)
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1565085793]
+
+[node name="Hotspots" type="Control" parent="UI" unique_id=1373115485]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HotspotCave" type="Button" parent="UI/Hotspots" unique_id=1299565814]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 190.0
+offset_right = 420.0
+offset_bottom = 370.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotCauldron" type="Button" parent="UI/Hotspots" unique_id=1013266585]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 390.0
+offset_right = 290.0
+offset_bottom = 550.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotDoor" type="Button" parent="UI/Hotspots" unique_id=2043861859]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 60.0
+offset_right = 640.0
+offset_bottom = 200.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotWorkbench" type="Button" parent="UI/Hotspots" unique_id=1638753107]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 70.0
+offset_right = 1100.0
+offset_bottom = 200.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotChest" type="Button" parent="UI/Hotspots" unique_id=45873828]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 330.0
+offset_right = 830.0
+offset_bottom = 430.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotTarget" type="Button" parent="UI/Hotspots" unique_id=167284588]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 490.0
+offset_right = 770.0
+offset_bottom = 620.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotBook" type="Button" parent="UI/Hotspots" unique_id=586824537]
+layout_mode = 0
+offset_left = 815.0
+offset_top = 500.0
+offset_right = 945.0
+offset_bottom = 610.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="HotspotBag" type="Button" parent="UI/Hotspots" unique_id=948774473]
+layout_mode = 0
+offset_left = 975.0
+offset_top = 495.0
+offset_right = 1105.0
+offset_bottom = 615.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hotspot_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_normal")
+flat = true
+
+[node name="FloatingTooltip" type="PanelContainer" parent="UI" unique_id=1414241732]
+visible = false
+z_index = 50
+offset_right = 180.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tooltip")
+
+[node name="Label" type="Label" parent="UI/FloatingTooltip" unique_id=1669282310]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tooltip"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopHUD" type="Control" parent="UI" unique_id=232118710]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 153.0
+grow_horizontal = 2
+size_flags_vertical = 4
+
+[node name="PlayerProfileCard" type="PanelContainer" parent="UI/TopHUD" unique_id=1200950906]
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 37.0
+offset_right = 348.0
+offset_bottom = 131.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="HBox" type="HBoxContainer" parent="UI/TopHUD/PlayerProfileCard" unique_id=1340858607]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AvatarFrame" type="ColorRect" parent="UI/TopHUD/PlayerProfileCard/HBox" unique_id=262629705]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.2, 0.18, 0.28, 1)
+
+[node name="Label" type="Label" parent="UI/TopHUD/PlayerProfileCard/HBox/AvatarFrame" unique_id=190756229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🧙"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="UI/TopHUD/PlayerProfileCard/HBox" unique_id=754051007]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox" unique_id=849097684]
+layout_mode = 2
+
+[node name="PlayerNameLabel" type="Label" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox/HeaderRow" unique_id=947807771]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "PLAYER (Lv. 1)"
+
+[node name="CoinsLabel" type="Label" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox/HeaderRow" unique_id=890510166]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 12
+text = "💰 0 Coins"
+
+[node name="HPBar" type="ProgressBar" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox" unique_id=1445352008]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox/HPBar" unique_id=1944532034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SPBar" type="ProgressBar" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox" unique_id=139600166]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sp_fill")
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox/SPBar" unique_id=245922715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+text = "50 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EXPBar" type="ProgressBar" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox" unique_id=991851653]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_exp_fill")
+show_percentage = false
+
+[node name="Label" type="Label" parent="UI/TopHUD/PlayerProfileCard/HBox/VBox/EXPBar" unique_id=1894157897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+text = "0 / 100 EXP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnRest" type="Button" parent="UI/TopHUD" unique_id=714816198]
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 0
+offset_left = 360.0
+offset_top = 82.0
+offset_right = 490.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_rest")
+text = "🛌 REST"
+
+[node name="BtnPause" type="Button" parent="UI/TopHUD" unique_id=1422562807]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -116.0
+offset_top = 38.0
+offset_right = -44.0
+offset_bottom = 103.0
+grow_horizontal = 0
+flat = true
+
+[node name="Modals" type="Control" parent="UI" unique_id=1428825620]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -18.0
+offset_right = 13.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WorkbenchModal" type="Control" parent="UI/Modals" unique_id=1538768828]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_wb_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/WorkbenchModal" unique_id=606828722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/WorkbenchModal" unique_id=1867728229]
+custom_minimum_size = Vector2(1000, 562)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -281.0
+offset_right = 500.0
+offset_bottom = 281.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_wb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BahanSlots" type="GridContainer" parent="UI/Modals/WorkbenchModal/Card" unique_id=591628828]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 223.0
+offset_right = 266.0
+offset_bottom = 383.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Slot1" type="Panel" parent="UI/Modals/WorkbenchModal/Card/BahanSlots" unique_id=1396140493]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Label" type="Label" parent="UI/Modals/WorkbenchModal/Card/BahanSlots/Slot1" unique_id=825310290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2" type="Panel" parent="UI/Modals/WorkbenchModal/Card/BahanSlots" unique_id=1947949378]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Label" type="Label" parent="UI/Modals/WorkbenchModal/Card/BahanSlots/Slot2" unique_id=1806081762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot3" type="Panel" parent="UI/Modals/WorkbenchModal/Card/BahanSlots" unique_id=285145460]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Label" type="Label" parent="UI/Modals/WorkbenchModal/Card/BahanSlots/Slot3" unique_id=2002584443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot4" type="Panel" parent="UI/Modals/WorkbenchModal/Card/BahanSlots" unique_id=615892392]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Label" type="Label" parent="UI/Modals/WorkbenchModal/Card/BahanSlots/Slot4" unique_id=1901603621]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HasilSlot" type="Panel" parent="UI/Modals/WorkbenchModal/Card" unique_id=778319929]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 0
+offset_left = 763.0
+offset_top = 234.0
+offset_right = 873.0
+offset_bottom = 344.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Label" type="Label" parent="UI/Modals/WorkbenchModal/Card/HasilSlot" unique_id=976620357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 12
+text = "Viex Container
+(x1)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnBuat" type="Button" parent="UI/Modals/WorkbenchModal/Card" unique_id=1137130874]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 0
+offset_left = 420.0
+offset_top = 341.0
+offset_right = 580.0
+offset_bottom = 381.0
+flat = true
+
+[node name="RecipeSelectors" type="HBoxContainer" parent="UI/Modals/WorkbenchModal/Card" unique_id=854853919]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 418.0
+offset_right = 662.0
+offset_bottom = 490.0
+theme_override_constants/separation = 16
+
+[node name="BtnViex" type="Button" parent="UI/Modals/WorkbenchModal/Card/RecipeSelectors" unique_id=1624407673]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Viex Container"
+
+[node name="BtnScope" type="Button" parent="UI/Modals/WorkbenchModal/Card/RecipeSelectors" unique_id=1556856621]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Scope Container"
+
+[node name="NoticeLabel" type="Label" parent="UI/Modals/WorkbenchModal/Card" unique_id=1594992029]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 390.0
+offset_right = 750.0
+offset_bottom = 415.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="BtnKembali" type="Button" parent="UI/Modals/WorkbenchModal/Card" unique_id=1099258223]
+custom_minimum_size = Vector2(160, 38)
+layout_mode = 0
+offset_left = 734.0
+offset_top = 433.0
+offset_right = 894.0
+offset_bottom = 471.0
+flat = true
+
+[node name="BrewingModal" type="Control" parent="UI/Modals" unique_id=1301622078]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_brew_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/BrewingModal" unique_id=1744115019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="PanelContainer" parent="UI/Modals/BrewingModal" unique_id=2108922543]
+custom_minimum_size = Vector2(780, 520)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -260.0
+offset_right = 390.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_dark")
+
+[node name="VBox" type="VBoxContainer" parent="UI/Modals/BrewingModal/Card" unique_id=450951865]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="UI/Modals/BrewingModal/Card/VBox" unique_id=1767177376]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+text = "🧪 ALCHEMY LAB - BREWING (CAULDRON)"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="UI/Modals/BrewingModal/Card/VBox" unique_id=1722854150]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 11
+text = "Fill Viex/Scope containers with crystals and brew potions from Azer leaves."
+horizontal_alignment = 1
+
+[node name="NoticeLabel" type="Label" parent="UI/Modals/BrewingModal/Card/VBox" unique_id=746195991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="UI/Modals/BrewingModal/Card/VBox" unique_id=1375581045]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/Modals/BrewingModal/Card/VBox/Scroll" unique_id=1737831298]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BtnKembali" type="Button" parent="UI/Modals/BrewingModal/Card/VBox" unique_id=52457505]
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CLOSE [ESC]"
+
+[node name="ShopModal" type="Control" parent="UI/Modals" unique_id=1981838500]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_shop_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/ShopModal" unique_id=755475369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/ShopModal" unique_id=567294736]
+custom_minimum_size = Vector2(1000, 562)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -281.0
+offset_right = 500.0
+offset_bottom = 281.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_shop")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Header" type="Control" parent="UI/Modals/ShopModal/Card" unique_id=795329747]
+visible = false
+anchors_preset = 0
+offset_right = 1000.0
+offset_bottom = 150.0
+
+[node name="ItemCard" type="Control" parent="UI/Modals/ShopModal/Card" unique_id=416673467]
+anchors_preset = 0
+offset_left = 130.0
+offset_top = 185.0
+offset_right = 870.0
+offset_bottom = 350.0
+
+[node name="BtnPrev" type="Button" parent="UI/Modals/ShopModal/Card/ItemCard" unique_id=1753970117]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 65.0
+offset_right = 45.0
+offset_bottom = 105.0
+text = "◀"
+
+[node name="BtnNext" type="Button" parent="UI/Modals/ShopModal/Card/ItemCard" unique_id=1560108734]
+layout_mode = 0
+offset_left = 695.0
+offset_top = 65.0
+offset_right = 730.0
+offset_bottom = 105.0
+text = "▶"
+
+[node name="Left" type="Control" parent="UI/Modals/ShopModal/Card/ItemCard" unique_id=429575164]
+anchors_preset = 0
+offset_left = 55.0
+offset_top = 10.0
+offset_right = 185.0
+offset_bottom = 150.0
+
+[node name="ColorRect4" type="ColorRect" parent="UI/Modals/ShopModal/Card/ItemCard/Left" unique_id=777555772]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 32.0
+offset_right = 95.0
+offset_bottom = 140.0
+color = Color(0.07058824, 0.09803922, 0.13725491, 1)
+
+[node name="IconLabel" type="Label" parent="UI/Modals/ShopModal/Card/ItemCard/Left" unique_id=810688277]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 47.0
+offset_right = 97.0
+offset_bottom = 117.0
+theme_override_font_sizes/font_size = 46
+text = "💥"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OwnedBadge" type="Panel" parent="UI/Modals/ShopModal/Card/ItemCard/Left" unique_id=1937692731]
+layout_mode = 0
+offset_top = 187.0
+offset_right = 91.0
+offset_bottom = 219.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="CountLabel" type="Label" parent="UI/Modals/ShopModal/Card/ItemCard/Left/OwnedBadge" unique_id=1641135112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 11
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="VBoxContainer" parent="UI/Modals/ShopModal/Card/ItemCard" unique_id=264643075]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 21.0
+offset_right = 692.0
+offset_bottom = 152.0
+
+[node name="NameLabel" type="Label" parent="UI/Modals/ShopModal/Card/ItemCard/Center" unique_id=1635529024]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "Attack Viexir"
+
+[node name="ColorRect3" type="ColorRect" parent="UI/Modals/ShopModal/Card/ItemCard/Center/NameLabel" unique_id=1662374084]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 32.0
+offset_right = 486.0
+offset_bottom = 151.0
+color = Color(0.07058824, 0.09803922, 0.13725491, 1)
+
+[node name="DescLabel" type="Label" parent="UI/Modals/ShopModal/Card/ItemCard/Center" unique_id=810598251]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "Volatile chemical projectile dealing direct damage."
+autowrap_mode = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="UI/Modals/ShopModal/Card" unique_id=1894735617]
+layout_mode = 0
+offset_left = 317.0
+offset_top = 367.0
+offset_right = 899.0
+offset_bottom = 409.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PriceLabel" type="Label" parent="UI/Modals/ShopModal/Card/ActionRow" unique_id=894265472]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "💰 15 Coins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="UI/Modals/ShopModal/Card/ActionRow/PriceLabel" unique_id=196937059]
+layout_mode = 0
+offset_left = -86.0
+offset_top = -15.0
+offset_right = 12.0
+offset_bottom = 29.0
+color = Color(0.07058824, 0.09803922, 0.13725491, 1)
+
+[node name="QuantitySelector" type="HBoxContainer" parent="UI/Modals/ShopModal/Card/ActionRow" unique_id=622700962]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnMinus" type="Button" parent="UI/Modals/ShopModal/Card/ActionRow/QuantitySelector" unique_id=1432738599]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+flat = true
+
+[node name="ColorRect2" type="ColorRect" parent="UI/Modals/ShopModal/Card/ActionRow/QuantitySelector/BtnMinus" unique_id=324708171]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 8.0
+offset_right = 73.0
+offset_bottom = 36.0
+color = Color(1, 0.88235295, 0.54901963, 1)
+
+[node name="LabelQty" type="Label" parent="UI/Modals/ShopModal/Card/ActionRow/QuantitySelector" unique_id=1519055654]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnPlus" type="Button" parent="UI/Modals/ShopModal/Card/ActionRow/QuantitySelector" unique_id=1761984631]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+flat = true
+
+[node name="BtnAction" type="Button" parent="UI/Modals/ShopModal/Card/ActionRow" unique_id=82261944]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+flat = true
+
+[node name="BottomRow" type="HBoxContainer" parent="UI/Modals/ShopModal/Card" unique_id=1639175741]
+layout_mode = 0
+offset_left = 549.0
+offset_top = 461.0
+offset_right = 859.0
+offset_bottom = 501.0
+theme_override_constants/separation = 16
+
+[node name="BtnToggleMode" type="Button" parent="UI/Modals/ShopModal/Card/BottomRow" unique_id=1696162618]
+layout_mode = 2
+size_flags_horizontal = 3
+flat = true
+
+[node name="BtnKembali" type="Button" parent="UI/Modals/ShopModal/Card/BottomRow" unique_id=13906218]
+layout_mode = 2
+size_flags_horizontal = 3
+flat = true
+
+[node name="NoticeLabel" type="Label" parent="UI/Modals/ShopModal/Card" unique_id=2110177657]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 425.0
+offset_right = 750.0
+offset_bottom = 450.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="InventoryModal" type="Control" parent="UI/Modals" unique_id=1094056249]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_inv_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/InventoryModal" unique_id=1275772384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/InventoryModal" unique_id=1148927413]
+custom_minimum_size = Vector2(1000, 562)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -281.0
+offset_right = 500.0
+offset_bottom = 281.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_inv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TasBox" type="Control" parent="UI/Modals/InventoryModal/Card" unique_id=1142639211]
+anchors_preset = 0
+offset_left = 580.0
+offset_top = 220.0
+offset_right = 820.0
+offset_bottom = 365.0
+
+[node name="GridSlots" type="GridContainer" parent="UI/Modals/InventoryModal/Card/TasBox" unique_id=1946669948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 33.0
+offset_right = -15.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="S1" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1001667112]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S2" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1923772318]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S3" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1747181506]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S4" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=776771433]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S5" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=674296324]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S6" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=2123634215]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S7" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1175817836]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S8" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=675305814]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S9" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1844991890]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S10" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=2111706091]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S11" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1864138768]
+custom_minimum_size = Vector2(37.12, 37.305)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S12" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=970723228]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S13" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=396262019]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S14" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=1974548148]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="S15" type="Button" parent="UI/Modals/InventoryModal/Card/TasBox/GridSlots" unique_id=2017143392]
+custom_minimum_size = Vector2(37.47, 37.285)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 8
+flat = true
+
+[node name="DescBanner" type="Control" parent="UI/Modals/InventoryModal/Card" unique_id=626300221]
+anchors_preset = 0
+offset_left = 80.0
+offset_top = 425.0
+offset_right = 500.0
+offset_bottom = 485.0
+
+[node name="Label" type="Label" parent="UI/Modals/InventoryModal/Card/DescBanner" unique_id=1262368573]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.2, 0.15, 0.1, 1)
+theme_override_font_sizes/font_size = 11
+text = "Select an item in your bag to inspect its details."
+autowrap_mode = 2
+
+[node name="ActionButtons" type="HBoxContainer" parent="UI/Modals/InventoryModal/Card" unique_id=1819238329]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 433.0
+offset_right = 882.0
+offset_bottom = 475.0
+theme_override_constants/separation = 16
+
+[node name="BtnBuang" type="Button" parent="UI/Modals/InventoryModal/Card/ActionButtons" unique_id=931565491]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+flat = true
+
+[node name="BtnSimpanTutup" type="Button" parent="UI/Modals/InventoryModal/Card/ActionButtons" unique_id=70752933]
+layout_mode = 2
+size_flags_horizontal = 3
+flat = true
+
+[node name="ChestModal" type="Control" parent="UI/Modals" unique_id=181625654]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_chest_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/ChestModal" unique_id=1575546093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/ChestModal" unique_id=158534393]
+custom_minimum_size = Vector2(1000, 562)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -281.0
+offset_right = 500.0
+offset_bottom = 281.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_chest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PetiBox" type="Control" parent="UI/Modals/ChestModal/Card" unique_id=538764499]
+anchors_preset = 0
+offset_left = 85.0
+offset_top = 175.0
+offset_right = 310.0
+offset_bottom = 455.0
+
+[node name="PetiGrid" type="GridContainer" parent="UI/Modals/ChestModal/Card/PetiBox" unique_id=1154631787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 8.0
+offset_right = 2.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 5
+
+[node name="P1" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1588782572]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P2" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1946828915]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P3" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1724211667]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P4" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1456596342]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P5" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1146924597]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P6" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=935783209]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P7" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1783910971]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P8" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=861557461]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P9" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=335091160]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P10" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=728750096]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P11" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1874806144]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P12" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=915936920]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P13" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=567603954]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P14" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=450863820]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P15" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=362906199]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P16" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1623818094]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P17" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=2108255015]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P18" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1561155064]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P19" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=2113172403]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P20" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1492994182]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P21" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1371128841]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P22" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1684142622]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P23" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1527981981]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P24" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=2125331455]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P25" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=741609746]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P26" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=368678625]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P27" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=792936148]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P28" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1436769048]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P29" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=686223224]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="P30" type="Button" parent="UI/Modals/ChestModal/Card/PetiBox/PetiGrid" unique_id=1700424780]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="TasBox" type="Control" parent="UI/Modals/ChestModal/Card" unique_id=1342487915]
+anchors_preset = 0
+offset_left = 685.0
+offset_top = 175.0
+offset_right = 910.0
+offset_bottom = 315.0
+
+[node name="TasGrid" type="GridContainer" parent="UI/Modals/ChestModal/Card/TasBox" unique_id=1810466680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 9.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 5
+
+[node name="T1" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=154780402]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T2" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=1869630383]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T3" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=1040687949]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T4" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=821024232]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T5" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=1593126278]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T6" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=27748777]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T7" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=816947106]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T8" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=2083429386]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T9" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=792602575]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T10" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=614479910]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T11" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=1423020252]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T12" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=366269004]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T13" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=709106936]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T14" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=1982936584]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="T15" type="Button" parent="UI/Modals/ChestModal/Card/TasBox/TasGrid" unique_id=1147346495]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+
+[node name="BtnSimpanTutup" type="Button" parent="UI/Modals/ChestModal/Card" unique_id=1874918861]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 0
+offset_left = 694.0
+offset_top = 421.0
+offset_right = 904.0
+offset_bottom = 463.0
+flat = true
+
+[node name="QuestModal" type="Control" parent="UI/Modals" unique_id=420428112]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_quest_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/QuestModal" unique_id=165576545]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/QuestModal" unique_id=2012195496]
+custom_minimum_size = Vector2(580, 580)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -290.0
+offset_right = 290.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_quest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Scroll" type="Control" parent="UI/Modals/QuestModal/Card" unique_id=1816795873]
+anchors_preset = 0
+offset_left = 135.0
+offset_top = 175.0
+offset_right = 445.0
+offset_bottom = 430.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/Modals/QuestModal/Card/Scroll" unique_id=1839364917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 21.0
+offset_right = -53.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderCari" type="Label" parent="UI/Modals/QuestModal/Card/Scroll/VBox" unique_id=48033451]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 12
+text = "GATHER:"
+
+[node name="CariList" type="Label" parent="UI/Modals/QuestModal/Card/Scroll/VBox" unique_id=2042029523]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_font_sizes/font_size = 10
+text = "Stone (0/10)"
+
+[node name="HeaderBunuh" type="Label" parent="UI/Modals/QuestModal/Card/Scroll/VBox" unique_id=785577476]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 12
+text = "DEFEAT:"
+
+[node name="BunuhList" type="Label" parent="UI/Modals/QuestModal/Card/Scroll/VBox" unique_id=2134492348]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_font_sizes/font_size = 10
+text = "Common Anomaly (0/20)"
+
+[node name="BtnClaim" type="Button" parent="UI/Modals/QuestModal/Card" unique_id=465718547]
+visible = false
+custom_minimum_size = Vector2(260, 32)
+layout_mode = 0
+offset_left = 160.0
+offset_top = 440.0
+offset_right = 420.0
+offset_bottom = 472.0
+theme_override_font_sizes/font_size = 10
+text = "CLAIM REWARD
+"
+
+[node name="BtnTutup" type="Button" parent="UI/Modals/QuestModal/Card" unique_id=1435735399]
+custom_minimum_size = Vector2(110, 32)
+layout_mode = 0
+offset_left = 235.0
+offset_top = 374.0
+offset_right = 345.0
+offset_bottom = 406.0
+theme_override_font_sizes/font_size = 11
+flat = true
+
+[node name="GuideBookModal" type="Control" parent="UI/Modals" unique_id=2013369052]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16_guide_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/GuideBookModal" unique_id=1408483869]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/GuideBookModal" unique_id=686443895]
+custom_minimum_size = Vector2(860, 484)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -242.0
+offset_right = 430.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_guide")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="UI/Modals/GuideBookModal/Card" unique_id=394084590]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 200.0
+offset_right = 707.0
+offset_bottom = 341.0
+color = Color(0.07058824, 0.09803922, 0.13725491, 1)
+
+[node name="TabHeader" type="HBoxContainer" parent="UI/Modals/GuideBookModal/Card" unique_id=725122378]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 128.0
+offset_right = 377.0
+offset_bottom = 160.0
+theme_override_constants/separation = 8
+
+[node name="BtnMarkas" type="Button" parent="UI/Modals/GuideBookModal/Card/TabHeader" unique_id=19978728]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+flat = true
+
+[node name="BtnEksplor" type="Button" parent="UI/Modals/GuideBookModal/Card/TabHeader" unique_id=1375030097]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+flat = true
+
+[node name="BtnBertarung" type="Button" parent="UI/Modals/GuideBookModal/Card/TabHeader" unique_id=176895733]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+flat = true
+
+[node name="Content" type="VBoxContainer" parent="UI/Modals/GuideBookModal/Card" unique_id=1579751333]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 173.0
+offset_right = 707.0
+offset_bottom = 341.0
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="UI/Modals/GuideBookModal/Card/Content" unique_id=1020363819]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "Guidebook: Basecamp"
+
+[node name="BodyLabel" type="Label" parent="UI/Modals/GuideBookModal/Card/Content" unique_id=1310966231]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+theme_override_font_sizes/font_size = 10
+text = "Complete manual regarding the basecamp facilities."
+autowrap_mode = 2
+
+[node name="BtnTutup" type="Button" parent="UI/Modals/GuideBookModal/Card" unique_id=767599242]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 0
+offset_left = 671.0
+offset_top = 397.0
+offset_right = 761.0
+offset_bottom = 429.0
+theme_override_font_sizes/font_size = 11
+flat = true
+
+[node name="PauseModal" type="Control" parent="UI/Modals" unique_id=1601491611]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_pause_scr")
+
+[node name="Backdrop" type="ColorRect" parent="UI/Modals/PauseModal" unique_id=971269695]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Card" type="TextureRect" parent="UI/Modals/PauseModal" unique_id=225932079]
+custom_minimum_size = Vector2(460, 460)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -779.0
+offset_top = -396.0
+offset_right = 795.0
+offset_bottom = 431.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_pause")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnLanjutkan" type="Button" parent="UI/Modals/PauseModal/Card" unique_id=1947136503]
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 0
+offset_left = 708.0
+offset_top = 324.0
+offset_right = 868.0
+offset_bottom = 356.0
+flat = true
+
+[node name="BtnPengaturan" type="Button" parent="UI/Modals/PauseModal/Card" unique_id=2104823281]
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 0
+offset_left = 705.0
+offset_top = 379.0
+offset_right = 865.0
+offset_bottom = 411.0
+flat = true
+
+[node name="BtnKredit" type="Button" parent="UI/Modals/PauseModal/Card" unique_id=757545351]
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 0
+offset_left = 705.0
+offset_top = 435.0
+offset_right = 865.0
+offset_bottom = 467.0
+flat = true
+
+[node name="BtnKeluar" type="Button" parent="UI/Modals/PauseModal/Card" unique_id=985852861]
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 0
+offset_left = 699.0
+offset_top = 493.0
+offset_right = 859.0
+offset_bottom = 525.0
+flat = true
+
+[node name="ToastLabel" type="Label" parent="UI/Modals/PauseModal/Card" unique_id=232921566]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 345.0
+offset_right = 380.0
+offset_bottom = 375.0
+theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1

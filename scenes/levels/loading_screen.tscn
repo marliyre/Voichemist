@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b8dicuympmoyk"]
+
+[ext_resource type="VideoStream" uid="uid://c2q10e8yvllo" path="res://assets/assets kompres/video/6_-Loading-Screen.ogv" id="1_8gcam"]
+[ext_resource type="Script" uid="uid://bldbvh51xyy67" path="res://scenes/levels/loading_screen.gd" id="2_fio1n"]
+
+[node name="Control" type="Control" unique_id=1343922203]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fio1n")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1274386759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_8gcam")
+autoplay = true
+expand = true
+script = ExtResource("2_fio1n")

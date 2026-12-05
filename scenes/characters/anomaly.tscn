@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cr4ekyus0d2pj"]
+
+[ext_resource type="Script" uid="uid://4o2gf7yljmhb" path="res://scenes/characters/anomaly.gd" id="1_knx40"]
+[ext_resource type="Texture2D" uid="uid://ucdtxh2hlwqw" path="res://assets/assets kompres/karakter/(1) Anomali.png" id="2_s274g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e58uu"]
+size = Vector2(128, 128)
+
+[node name="Anomaly" type="CharacterBody2D" unique_id=1708998334]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_knx40")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220828033]
+position = Vector2(-5.9604645e-07, -2.3245811e-06)
+scale = Vector2(0.020833334, 0.016666666)
+texture = ExtResource("2_s274g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=998254969]
+shape = SubResource("RectangleShape2D_e58uu")

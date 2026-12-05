@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dty510cavunfy"]
+
+[ext_resource type="Script" uid="uid://bnd7ghr7mf5u6" path="res://scenes/characters/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://x0khf1dmrfk3" path="res://assets/assets kompres/karakter/Idle 1.png" id="3_76oj4"]
+[ext_resource type="Texture2D" uid="uid://d0jkofn1jvfry" path="res://assets/assets kompres/karakter/Idle 2.png" id="4_dyp2m"]
+[ext_resource type="Texture2D" uid="uid://bir1gq81nm0mq" path="res://assets/assets kompres/karakter/Lempar 1.png" id="5_eojnx"]
+[ext_resource type="Texture2D" uid="uid://c7haorpxqnci5" path="res://assets/assets kompres/karakter/Lempar 2.png" id="6_qgnko"]
+[ext_resource type="Texture2D" uid="uid://du8g6p601kfar" path="res://assets/assets kompres/karakter/Maju 1.png" id="7_7vyk4"]
+[ext_resource type="Texture2D" uid="uid://cfstekpyyjnuf" path="res://assets/assets kompres/karakter/Maju 2.png" id="8_2l4js"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_atpat"]
+load_path = "res://.godot/imported/Idle 1.png-44b152ba892adb8646eebfa4867c9157.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yvnld"]
+size = Vector2(128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jm428"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_76oj4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dyp2m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_eojnx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qgnko")
+}],
+"loop": 0,
+"name": &"lempar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7vyk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2l4js")
+}],
+"loop": 1,
+"name": &"maju",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=308233322]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_qhqgy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=671858843]
+visible = false
+position = Vector2(65, -85.99999)
+scale = Vector2(0.020833334, 0.016666668)
+texture = SubResource("CompressedTexture2D_atpat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734643168]
+shape = SubResource("RectangleShape2D_yvnld")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1573015256]
+scale = Vector2(0.020833334, 0.016666666)
+sprite_frames = SubResource("SpriteFrames_jm428")
+animation = &"lempar"
+
+[node name="ThrowPoint" type="Marker2D" parent="." unique_id=356438888]
+position = Vector2(157, -115)
+
+[node name="Line2D" type="Line2D" parent="ThrowPoint" unique_id=1041159590]
+points = PackedVector2Array(0, 0, 50, 0)
+width = 3.0
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1615777203]
+offset_top = -180.0
+offset_right = 129.0
+offset_bottom = -153.0
+max_value = 1200.0
+show_percentage = false
+
+[node name="TrajectoryLine" type="Line2D" parent="." unique_id=2120096878]
+width = 3.0
