@@ -152,9 +152,19 @@ Proyektil alkimia volatil yang berfungsi sebagai senjata pemantul serangan anoma
 
 ## ⚠️ How to Download?
 
-* **Step 1:** 
-* **Step 2:** 
-* **Step 3:** 
+* **Step 1: Klik "Release"**
+* <img width="577" height="109" alt="Screenshot 2026-12-08 183656" src="https://github.com/user-attachments/assets/fe4d8296-0c7f-41f4-ac49-ba8a99031ea1" />
+
+
+* **Step 2: Klik "Downloads"**
+* <img width="1533" height="309" alt="Screenshot 2026-12-08 183851" src="https://github.com/user-attachments/assets/2f6f26a2-487f-40e5-bc86-9c056b0f7197" />
+
+
+* **Step 3: Klik "Voichemist.exe"**
+* <img width="1556" height="696" alt="Screenshot 2026-12-08 183921" src="https://github.com/user-attachments/assets/12657fa8-c17e-4d3e-81d2-71f7430de678" />
+
+
+* **Step 4: Selesai!**
 
 ---
 
